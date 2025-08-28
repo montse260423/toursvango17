@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tour's Van Go! - Alquiler de Autos Premium y Experiencias Únicas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1E40AF',
+                        secondary: '#F59E0B',
+                        accent: '#10B981',
+                        dark: '#1F2937',
+                        light: '#F3F4F6'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .hero-section {
+            background: linear-gradient(135deg, rgba(30, 64, 175, 0.9) 0%, rgba(59, 130, 246, 0.8) 100%),
+                        url('https://cdn.shortpixel.ai/spai/q_lossless+w_998+to_auto+ret_img/independent-photo.com/wp-content/uploads/2023/08/F8EC3D89-EDB2-4105-8E5E-88C0BDD1B9F7-Large-768x510.jpeg') no-repeat center center;
+            background-size: cover;
+            background-blend-mode: overlay;
+        }
+        .car-card, .destination-card, .review-card {
+            transition: all 0.3s ease;
+        }
+        .car-card:hover, .destination-card:hover, .review-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        .service-icon {
+            transition: all 0.3s ease;
+        }
+        .service-card:hover .service-icon {
+            transform: scale(1.1);
+            color: #F59E0B;
+        }
+        .destination-overlay {
+            background: linear-gradient(0deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.3) 50%, rgba(0,0,0,0.1) 100%);
+        }
+        .floating-car {
+            animation: float 6s ease-in-out infinite;
+        }
+        .rating-stars {
+            color: #F59E0B;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(1deg); }
+            50% { transform: translateY(-20px) rotate(-1deg); }
+        }
+    </style>
+</head>
+<body class="font-sans bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-lg fixed w-full top-0 z-50">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center">
+                    <img src="C:\Users\truck\Downloads\logo sin fondo.png" alt="Logo de Tour's Van Go!" class="w-20 h-20 mr-3" />
+                    <span class="text-2xl font-bold text-primary">Tour's Van Go!</span>
+                </div>
+                
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#inicio" class="text-dark hover:text-primary font-medium">Inicio</a>
+                    <a href="#flota" class="text-dark hover:text-primary font-medium">Nuestra Flota</a>
+                    <a href="#destinos" class="text-dark hover:text-primary font-medium">Destinos</a>
+                    <a href="#reseñas" class="text-dark hover:text-primary font-medium">Reseñas</a>
+                    <a href="#servicios" class="text-dark hover:text-primary font-medium">Servicios</a>
+                    <a href="#contacto" class="text-dark hover:text-primary font-medium">Contacto</a>
+                </nav>
+                
+                <button class="bg-primary text-white px-6 py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors">
+                    <i class="fas fa-car mr-2"></i>Reservar Ahora
+                      <a href="https://wa.me/7713481904?text=Quiero%20información"></a>
+                        </a>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section with Landscape Background and Car -->
+    <section id="inicio" class="hero-section text-white pt-32 pb-20 relative overflow-hidden">
+        <div class="absolute inset-0 bg-black/20"></div>
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h1 class="text-5xl md:text-6xl font-bold mb-6 leading-tight">
+                        Vive la Aventura <br>
+                        <span class="text-secondary">Con Estilo Real</span>
+                    </h1>
+                    <p class="text-xl mb-8 text-blue-100">
+                        King Little Tours: Donde cada viaje se convierte en una experiencia premium. 
+                        Descubre destinos increíbles con nuestra flota de lujo y servicio excepcional.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <button class="bg-secondary text-dark px-8 py-4 rounded-lg font-semibold hover:bg-amber-500 transition-colors">
+                            <i class="fas fa-search mr-2"></i>Explorar Destinos
+                        </button>
+                        <button class="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold hover:bg-white hover:text-primary transition-colors">
+                            <i class="fas fa-calendar mr-2"></i>Reservar Auto
+                        </button>
+                    </div>
+                    <div class="mt-8 flex items-center space-x-6">
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-secondary">4.9/5</div>
+                            <div class="text-blue-100">Calificación</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-secondary">1000+</div>
+                            <div class="text-blue-100">Clientes Felices</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-secondary">24/7</div>
+                            <div class="text-blue-100">Soporte</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative">
+                        <img src="C:\Users\truck\Downloads\WhatsApp_Image_2025-08-28_at_10.43.24_AM__2_-removebg-preview.png"class="w-full max-w-md mx-auto transform rotate-2" />
+                    </div>
+                    <div class="absolute -bottom-4 -right-4 bg-white/10 backdrop-blur-sm rounded-2xl p-4">
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-white">Desde</div>
+                            <div class="text-4xl font-bold text-secondary">$45</div>
+                            <div class="text-white">por día</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Cars Section -->
+    <section id="flota" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-dark mb-4">Nuestra Flota Premium</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Vehículos de lujo cuidadosamente seleccionados para que explores cada destino con máxima comodidad, seguridad y estilo.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Car 1 -->
+                <div class="car-card bg-white rounded-2xl shadow-lg overflow-hidden">
+                    <div class="relative">
+                        <img src="C:\Users\truck\Downloads\WhatsApp Image 2025-08-28 at 10.43.24 AM (1).jpeg" class="w-full h-56 object-cover" />
+                        <div class="absolute top-4 right-4 bg-secondary text-dark px-3 py-1 rounded-full text-sm font-semibold">
+                            Business
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-dark mb-2">Mercedes E-Class</h3>
+                        <p class="text-gray-600 mb-4">Elegancia y tecnología para viajes ejecutivos</p>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-primary font-bold text-xl"></span>
+                            <div class="flex items-center">
+                                <span class="text-sm text-gray-500">4.9</span>
+                                <span class="text-yellow-400 ml-1">★</span>
+                            </div>
+                        </div>
+                        <button class="w-full bg-primary text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors">
+                            Reservar Este Auto
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Car 2 -->
+                <div class="car-card bg-white rounded-2xl shadow-lg overflow-hidden">
+                    <div class="relative">
+                        <img src="C:\Users\truck\Downloads\WhatsApp Image 2025-08-28 at 12.06.10 PM.jpeg" class="w-full h-56 object-cover" />
+                        <div class="absolute top-4 right-4 bg-primary text-white px-3 py-1 rounded-full text-sm font-semibold">
+                            Familiar
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-dark mb-2">TOYOTA</h3>
+                        <p class="text-gray-600 mb-4">Seguridad y espacio para toda la familia</p>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-primary font-bold text-xl"></span>
+                            <div class="flex items-center">
+                                <span class="text-sm text-gray-500">4.8</span>
+                                <span class="text-yellow-400 ml-1">★</span>
+                            </div>
+                        </div>
+                        <button class="w-full bg-primary text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors">
+                            Reservar Este Auto
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Car 3 -->
+                <div class="car-card bg-white rounded-2xl shadow-lg overflow-hidden">
+                    <div class="relative">
+                        <img src="C:\Users\truck\Downloads\WhatsApp Image 2025-08-28 at 12.06.11 PM.jpeg" class="w-full h-56 object-cover" />
+                        <div class="absolute top-4 right-4 bg-accent text-white px-3 py-1 rounded-full text-sm font-semibold">
+                            Premium
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-dark mb-2">Nissan </h3>
+                        <p class="text-gray-600 mb-4">renta de camioneta</p>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-primary font-bold text-xl"></span>
+                            <div class="flex items-center">
+                                <span class="text-sm text-gray-500">4.9</span>
+                                <span class="text-yellow-400 ml-1">★</span>
+                            </div>
+                        </div>
+                        <button class="w-full bg-primary text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors">
+                            Reservar Este Auto
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tourist Destinations Section -->
+    <section id="destinos" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-dark mb-4">Destinos Imperdibles</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Explora los lugares más fascinantes con nuestros vehículos. 
+                    Cada destino ofrece una experiencia única e inolvidable.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Destination 1 -->
+                <div class="destination-card group relative overflow-hidden rounded-2xl shadow-lg">
+                    <img src="data:image/jpeg;base64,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" alt="Playas de arena blanca con aguas turquesas cristalinas y palmeras tropicales bajo cielo azul perfecto" class="w-full h-80 object-cover transform group-hover:scale-110 transition-transform duration-300" />
+                    <div class="absolute inset-0 destination-overlay flex flex-col justify-end p-6 text-white">
+                        <div class="bg-primary/80 px-3 py-1 rounded-full text-sm font-semibold inline-block mb-2">
+                            <i class="fas fa-umbrella-beach mr-1"></i> Parque acuatico
+                        </div>
+                        <h3 class="text-2xl font-bold mb-2">Grutas de tolantongo</h3>
+                        <p class="text-sm opacity-90 mb-4">conjunto de cuevas y grutas localizadas en el municipio de Cardonal, en el estado de Hidalgo, México</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm"><i class="fas fa-car mr-1"></i></span>
+                            <span class="text-secondary font-semibold"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Destination 2 -->
+                <div class="destination-card group relative overflow-hidden rounded-2xl shadow-lg">
+                    <img src="data:image/jpeg;base64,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" alt="Montañas nevadas majestuosas con bosques de pinos y cielo azul intenso en paisaje alpino perfecto" class="w-full h-80 object-cover transform group-hover:scale-110 transition-transform duration-300" />
+                    <div class="absolute inset-0 destination-overlay flex flex-col justify-end p-6 text-white">
+                        <div class="bg-accent/80 px-3 py-1 rounded-full text-sm font-semibold inline-block mb-2">
+                            <i class="fas fa-mountain mr-1"></i> zona arqueologica
+                        </div>
+                        <h3 class="text-2xl font-bold mb-2">zona arquologica de tula</h3>
+                        <p class="text-sm opacity-90 mb-4">Museo arqueológico en México</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm"><i class="fas fa-car mr-1"></i></span>
+                            <span class="text-secondary font-semibold"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Destination 3 -->
+                <div class="destination-card group relative overflow-hidden rounded-2xl shadow-lg">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTL4jZDOINwWEssgagMRAGhmX0aGmLO0wtTuQ&s" alt="Pueblo colonial encantador con calles empedradas coloridas y arquitectura histórica bien preservada" class="w-full h-80 object-cover transform group-hover:scale-110 transition-transform duration-300" />
+                    <div class="absolute inset-0 destination-overlay flex flex-col justify-end p-6 text-white">
+                        <div class="bg-secondary/80 px-3 py-1 rounded-full text-sm font-semibold inline-block mb-2">
+                            <i class="fas fa-building mr-1"></i> Naturaleza
+                        </div>
+                        <h3 class="text-2xl font-bold mb-2">Bosque de las truchas</h3>
+                        <p class="text-sm opacity-90 mb-4">Es un parque ecoturistico, es totalmente familiar para despejarse de la ciudad</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm"><i class="fas fa-car mr-1"></i></span>
+                            <span class="text-secondary font-semibold"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-12">
+                <button class="bg-primary text-white px-8 py-4 rounded-lg font-semibold hover:bg-blue-700 transition-colors">
+                    <i class="fas fa-map-marked-alt mr-2"></i>Descubrir Más Destinos
+            </div>
+        </div>
+    </section>
+
+    <!-- Customer Reviews Section -->
+            <!-- Rating Form -->
+
+    <!-- Services Section -->
+    <section id="servicios" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-dark mb-4">Servicios Exclusivos</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Ofrecemos más que alquiler de autos - brindamos experiencias completas de movilidad para tus aventuras.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="service-card text-center p-6 bg-white rounded-2xl shadow-lg">
+                    <div class="service-icon w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center text-primary text-2xl mb-4 mx-auto">
+                        <i class="fas fa-car-side"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-dark mb-3">Entrega 24/7</h3>
+                    <p class="text-gray-600">Recibe tu auto donde y cuando lo necesites, siempre disponible</p>
+                </div>
+
+                <div class="service-card text-center p-6 bg-white rounded-2xl shadow-lg">
+                    <div class="service-icon w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center text-primary text-2xl mb-4 mx-auto">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-dark mb-3">Seguro Total</h3>
+                    <p class="text-gray-600">Cobertura completa incluida para tu máxima tranquilidad</p>
+                </div>
+
+                <div class="service-card text-center p-6 bg-white rounded-2xl shadow-lg">
+                    <div class="service-icon w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center text-primary text-2xl mb-4 mx-auto">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-dark mb-3">Rutas Personalizadas</h3>
+                    <p class="text-gray-600">Guías expertas y recomendaciones de destinos exclusivos</p>
+                </div>
+
+                <div class="service-card text-center p-6 bg-white rounded-2xl shadow-lg">
+                    <div class="service-icon w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center text-primary text-2xl mb-4 mx-auto">
+                        <i class="fas fa-concierge-bell"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-dark mb-3">Concierge</h3>
+                    <p class="text-gray-600">Servicio personalizado para cada detalle de tu viaje</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 bg-gradient-to-r from-primary to-blue-600 text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-4xl font-bold mb-6">¿Listo para tu Aventura?</h2>
+            <p class="text-xl mb-8 text-blue-100 max-w-2xl mx-auto">
+                Únete a los miles de clientes satisfechos y comienza el viaje de tus sueños hoy mismo.
+            </p>
+            <div class="flex flex-wrap justify-center gap-6">
+                <button class="bg-white text-primary px-8 py-4 rounded-lg font-semibold hover:bg-gray-100 transition-colors">
+                    <i class="fas fa-car mr-2"></i>Reservar Ahora
+                </button>
+                <button class="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold hover:bg-white hover:text-primary transition-colors">
+                    <i class="fas fa-phone mr-2"></i>Contactar Asesor
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contacto" class="bg-dark text-white py-16">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                       <div class="flex items-center">
+                    <img src="C:\Users\truck\Downloads\wmremove-transformed-removebg-preview.png" alt="Logo de Tour's Van Go!" class="w-12 h-12 mr-3" />
+                    <span class="text-2xl font-bold text-primary">Tour's Van Go!</span>
+                </div>
+                    <p class="text-gray-400 mb-4">
+                        Donde cada viaje se convierte en una historia memorable y cada kilómetro en un recuerdo eterno.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-gray-700 rounded-full flex items-center justify-center hover:bg-primary transition-colors">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-700 rounded-full flex items-center justify-center hover:bg-primary transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://wa.me/7713481904?text=Gracias%20por%20comunicarte%20con%20TOUR'S%20VAN%20GO!%20.%20Por%20favor,%20haznos%20saber%20cómo%20podemos%20ayudarte." target="_blank" 
+                              class="w-10 h-10 bg-green-600 rounded-full flex items-center justify-center hover:bg-green-700 transition-colors" 
+                                aria-label="Chatear por WhatsApp" title="Chatear por WhatsApp">
+                                                  <i class="fab fa-whatsapp text-white"></i>
+                                       </a>
+
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-semibold mb-6">Explorar</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#flota" class="text-gray-400 hover:text-white transition-colors">Nuestra Flota</a></li>
+                        <li><a href="#destinos" class="text-gray-400 hover:text-white transition-colors">Destinos</a></li>
+                        <li><a href="#reseñas" class="text-gray-400 hover:text-white transition-colors">Reseñas</a></li>
+                        <li><a href="#servicios" class="text-gray-400 hover:text-white transition-colors">Servicios</a></li>
+                    </ul>
+                </div>
+
+                         <div>
+                    <h3 class="text-lg font-semibold mb-6">Contacto</h3>
+                    <div class="space-y-3">
+                        <p class="text-gray-400"><i class="fas fa-map-marker-alt mr-2"></i> Carretera Mexico Laredo S/N Colonia El Oro Ixmiquilpan Hgo</p>
+                        <p class="text-gray-400"><i class="fas fa-phone mr-2"></i> +52 771-348-1904</p>
+                        <p class="text-gray-400"><i class="fas fa-envelope mr-2"></i> toursvango17@gmail.com</p>
+                        <p class="text-gray-400"><i class="fas fa-clock mr-2"></i> Lunes - Viernes: 8:00 - 6:00 y Sabados de 8:00 - 3:00</p>
+                        <p class="text-gray-400"><i class="fas fa-car mr-2"></i> Entrega 24/7 disponible los 365 dias del año</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-700 mt-12 pt-8 text-center">
+                <p class="text-gray-400">© 2024 King Little Tours. Todos los viajes, todas las sonrisas.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Simple booking form functionality
+        document.querySelectorAll('button').forEach(button => {
+            if (button.textContent.includes('Reservar')) {
+                button.addEventListener('click', function() {
+                    alert('¡Excelente elección! Te estamos redirigiendo a nuestro sistema de reservas para que completes tu aventura.');
+                });
+            }
+            
+            if (button.textContent.includes('Destinos')) {
+                button.addEventListener('click', function() {
+                    document.getElementById('destinos').scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            }
+        });
+
+        // Destination card hover effect enhancement
+        const destinationCards = document.querySelectorAll('.destination-card');
+        destinationCards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.querySelector('img').style.transform = 'scale(1.1)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.querySelector('img').style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>
+
